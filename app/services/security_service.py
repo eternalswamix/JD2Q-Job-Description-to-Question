@@ -184,7 +184,7 @@ class OTPService:
     @staticmethod
     def generate_otp(email: str) -> str:
         """
-        Generate a 6-digit OTP code.
+        Generate a 4-digit OTP code.
         
         Note: In production with Supabase Auth, OTP generation is handled
         by Supabase. This method is for testing/reference only.
@@ -193,9 +193,9 @@ class OTPService:
             email: Email address to associate with OTP
             
         Returns:
-            6-digit OTP code
+            4-digit OTP code
         """
-        otp = str(secrets.randbelow(1000000)).zfill(6)
+        otp = str(secrets.randbelow(10000)).zfill(4)
         
         # Store OTP with expiry
         expiry_minutes = current_app.config.get('OTP_EXPIRY_MINUTES', 10)

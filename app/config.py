@@ -44,6 +44,7 @@ class Config:
     RATELIMIT_STRATEGY = 'fixed-window'
     
     # Application Settings
+    BASE_URL = os.environ.get('BASE_URL', 'http://localhost:5000')
     MAX_JD_WORDS = int(os.environ.get('MAX_JD_WORDS', 1500))
     MIN_QUESTIONS = int(os.environ.get('MIN_QUESTIONS', 15))
     MAX_OTP_ATTEMPTS = int(os.environ.get('MAX_OTP_ATTEMPTS', 5))

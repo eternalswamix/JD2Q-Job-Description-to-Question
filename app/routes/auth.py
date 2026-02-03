@@ -6,6 +6,7 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash,
 from app.services.supabase_service import SupabaseService, get_current_user
 from app.services.security_service import SecurityService
 from app.extensions import limiter
+from flask import current_app
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -44,6 +45,7 @@ def send_otp():
         return redirect(url_for('auth.verify_otp'))
         
     except Exception as e:
+        current_app.logger.error(f"OTP send failure for {email}: {str(e)}")
         flash(f'Failed to send verification code: {str(e)}', 'error')
         return redirect(url_for('auth.login'))
 
@@ -101,6 +103,7 @@ def verify_otp():
         return redirect(url_for('web.dashboard'))
         
     except Exception as e:
+        current_app.logger.warning(f"OTP verification failed for {email}: {str(e)}")
         flash(f'Verification failed: {str(e)}', 'error')
         return render_template('auth/verify_otp.html', email=email)
 
@@ -161,6 +164,7 @@ def oauth_callback():
             return redirect(url_for('web.dashboard'))
             
         except Exception as e:
+            current_app.logger.error(f"Google OAuth callback error: {str(e)}")
             flash(f'Authentication failed: {str(e)}', 'error')
             return redirect(url_for('auth.login'))
             

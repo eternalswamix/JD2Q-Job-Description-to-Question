@@ -105,6 +105,11 @@ class SupabaseService:
         client = SupabaseService.get_client()
         base_url = current_app.config.get('BASE_URL')
         
+        # Fallback if BASE_URL is not configured
+        if not base_url:
+            from flask import request
+            base_url = request.url_root.rstrip('/')
+            
         response = client.auth.sign_in_with_oauth({
             "provider": provider,
             "options": {

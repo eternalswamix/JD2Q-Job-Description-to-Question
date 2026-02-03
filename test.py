@@ -1,9 +1,12 @@
-from google import genai
+import pytest
+import sys
 
-# The client gets the API key from the environment variable `GEMINI_API_KEY`.
-client = genai.Client(api_key="AIzaSyA-1XH4c1FBGZukfS7qGzGEwjWbZyUSMeQ")
+def main():
+    """Run all tests for JD2Q."""
+    print("Initializing JD2Q Test Suite...")
+    # Run pytest and capture results
+    exit_code = pytest.main(["-v", "tests"])
+    sys.exit(exit_code)
 
-response = client.models.generate_content(
-    model="gemini-2.5-flash", contents="Explain how AI works in a few words"
-)
-print(response.text)
+if __name__ == "__main__":
+    main()

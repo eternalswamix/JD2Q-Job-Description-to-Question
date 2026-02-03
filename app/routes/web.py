@@ -11,6 +11,11 @@ web_bp = Blueprint('web', __name__)
 @web_bp.route('/')
 def index():
     """Homepage."""
+    from flask import request, redirect, url_for
+    # Fallback for Google OAuth if it redirects to root instead of callback
+    if request.args.get('code'):
+        return redirect(url_for('auth.oauth_callback', code=request.args.get('code')))
+        
     return render_template('web/index.html')
 
 

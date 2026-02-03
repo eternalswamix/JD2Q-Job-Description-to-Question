@@ -28,9 +28,7 @@ class Config:
     SESSION_COOKIE_SECURE = os.environ.get('SESSION_COOKIE_SECURE', 'True') == 'True'
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = 'Lax'
-    PERMANENT_SESSION_LIFETIME = timedelta(
-        seconds=int(os.environ.get('PERMANENT_SESSION_LIFETIME', 3600))
-    )
+    PERMANENT_SESSION_LIFETIME = timedelta(days=1)
     
     # CSRF Protection
     WTF_CSRF_ENABLED = True

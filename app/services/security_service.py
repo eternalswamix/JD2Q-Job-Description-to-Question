@@ -195,7 +195,7 @@ class OTPService:
         Returns:
             4-digit OTP code
         """
-        otp = str(secrets.randbelow(10000)).zfill(4)
+        otp = str(secrets.randbelow(1000000)).zfill(6)
         
         # Store OTP with expiry
         expiry_minutes = current_app.config.get('OTP_EXPIRY_MINUTES', 10)
